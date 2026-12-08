@@ -234,8 +234,6 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-form__submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .contact-form__submit span { color: #d7e8e4; font-size: 17px; }
 .contact-note { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
-.contact-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-
 .theme-ra { --venture-color: var(--ra); }
 .theme-ma { --venture-color: var(--ma); }
 .theme-ny { --venture-color: var(--ny); }
