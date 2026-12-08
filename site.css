@@ -232,8 +232,12 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-form__submit { display: inline-flex; min-height: 46px; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 18px; padding: 0 16px; border: 0; border-radius: 2px; color: #fff; background: var(--ra); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background 180ms ease; }
 .contact-form__submit:hover, .contact-form__submit:focus-visible { background: #255f55; }
 .contact-form__submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.contact-form__submit:disabled { opacity: 0.65; cursor: wait; }
 .contact-form__submit span { color: #d7e8e4; font-size: 17px; }
 .contact-note { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.contact-note--error { color: #a63d35; }
+.contact-note--success { color: var(--ra); }
+.contact-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .theme-ra { --venture-color: var(--ra); }
 .theme-ma { --venture-color: var(--ma); }
 .theme-ny { --venture-color: var(--ny); }

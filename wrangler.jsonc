@@ -1,0 +1,18 @@
+{
+  "name": "ramanya-in",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ramanya-inquiries",
+      "database_id": "e95d95d7-2494-4f3d-93c3-656c854130a9",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
