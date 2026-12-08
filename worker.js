@@ -4,16 +4,37 @@ const MAX_LENGTHS = {
   subject: 200,
   message: 5000,
 };
+const ALLOWED_ORIGINS = new Set([
+  "https://ramanya.in",
+  "https://www.ramanya.in",
+  "https://ramanya-in.rahulkfreelancer.workers.dev",
+]);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/inquiries") {
+      const origin = request.headers.get("Origin");
+      const allowedOrigin = ALLOWED_ORIGINS.has(origin) ? origin : null;
+
+      if (request.method === "OPTIONS") {
+        if (!allowedOrigin) return jsonResponse({ ok: false, error: "Forbidden" }, 403);
+        return new Response(null, {
+          status: 204,
+          headers: corsHeaders(allowedOrigin),
+        });
+      }
+
+      if (origin && !allowedOrigin) {
+        return jsonResponse({ ok: false, error: "Forbidden" }, 403);
+      }
+
       if (request.method !== "POST") {
         return jsonResponse({ ok: false, error: "Method not allowed" }, 405, { Allow: "POST" });
       }
-      return saveInquiry(request, env, url);
+      const response = await saveInquiry(request, env);
+      return withCors(response, allowedOrigin);
     }
 
     if (url.pathname === "/api/inquiries.csv") {
@@ -27,12 +48,7 @@ export default {
   },
 };
 
-async function saveInquiry(request, env, url) {
-  const origin = request.headers.get("Origin");
-  if (origin && origin !== url.origin) {
-    return jsonResponse({ ok: false, error: "Forbidden" }, 403);
-  }
-
+async function saveInquiry(request, env) {
   if (!request.headers.get("Content-Type")?.includes("application/json")) {
     return jsonResponse({ ok: false, error: "Expected JSON" }, 415);
   }
@@ -146,5 +162,28 @@ function jsonResponse(body, status = 200, extraHeaders = {}) {
   return Response.json(body, {
     status,
     headers: { "Cache-Control": "no-store", ...extraHeaders },
+  });
+}
+
+function corsHeaders(origin) {
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Accept",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function withCors(response, origin) {
+  if (!origin) return response;
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(corsHeaders(origin))) {
+    headers.set(name, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
   });
 }
